@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>your vision 2027</title>
+<meta name="claude:search" content="A 2027 vision board styled as a paper binder with silver rings on a watercolor background. Shows five goal photos, a daily screen with three action cards to tick off with a DONE stamp, streak dots, monthly goal plans, a log and an edit screen. Also known as a goal tracker, habit tracker or planner.">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=DM+Mono&family=Cormorant+Garamond:ital@1&family=Cardo&display=swap" rel="stylesheet">
+<style>
+:root{--p:#F4F3EF;--ink:#1d1c1a;--ox:#6B1E1E;--h:rgba(29,28,26,.18);--sc:'Pinyon Script',cursive;--fe:'IM Fell English',Georgia,serif;--mo:'DM Mono',monospace;--cg:'Cormorant Garamond',Georgia,serif;--cd:'Cardo','IM Fell English',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--fe);color:var(--ink);text-transform:lowercase;min-height:100vh;padding:14px;background-color:#d6d9e8;background-image:radial-gradient(ellipse 60% 50% at 12% 8%,rgba(140,152,222,.8),transparent 70%),radial-gradient(ellipse 55% 45% at 88% 18%,rgba(218,226,236,.95),transparent 70%),radial-gradient(ellipse 60% 55% at 72% 92%,rgba(164,172,230,.65),transparent 70%),radial-gradient(ellipse 50% 50% at 8% 88%,rgba(188,190,198,.85),transparent 70%);background-attachment:fixed}
+.noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4;mix-blend-mode:multiply}
+button,input,select{font:inherit;color:inherit;text-transform:inherit}
+.script{font-family:var(--sc);font-weight:400}
+.lab{font:10.5px var(--mo);letter-spacing:.14em;text-transform:uppercase}
+.sec{font-family:var(--cg);font-style:italic;font-size:16px;color:#4a4842}
+.hd{font-weight:400;font-size:30px;margin-bottom:4px}
+nav{display:flex;justify-content:center;gap:20px;margin:2px 0 14px;position:relative;z-index:2}
+nav button{background:none;border:0;border-bottom:1px solid transparent;font:11px var(--mo);letter-spacing:.14em;text-transform:uppercase;padding:4px 2px;cursor:pointer}
+nav button.on{color:var(--ox);border-color:var(--ox)}
+#binder{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;height:min(800px,calc(100vh - 90px));min-height:620px;z-index:1}
+.pg{background:var(--p);border:1px solid var(--h);padding:34px;overflow:auto;position:relative}
+#pL{border-radius:6px 0 0 6px;border-right:0;padding-right:46px}
+#pR{border-radius:0 6px 6px 0;border-left:0;padding-left:46px}
+.rings{position:absolute;inset:0;pointer-events:none;z-index:5}
+.ring{position:absolute;top:var(--t);left:calc(50% - 24px);width:48px;height:17px;transform:translateY(-50%);border-radius:9px;background:linear-gradient(#fbfbfb,#a9abb0 45%,#d9dade 70%,#8e9096);box-shadow:0 1px 1px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.6)}
+.ring::after{content:'';position:absolute;inset:4px 9px;border-radius:6px;background:rgba(84,88,110,.38)}
+.hero{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:16px}
+.hero .script{font-size:clamp(42px,7vw,72px);line-height:1}
+.hero .yr{font:clamp(20px,3.4vw,28px) var(--cd);color:var(--ox)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}
+.ph{position:relative;background:#e9e7e0;border:1px solid var(--h);overflow:hidden;aspect-ratio:3/4}
+.grid .ph:nth-child(-n+3){grid-column:span 2}
+.grid .ph:nth-child(n+4){grid-column:span 3;aspect-ratio:3/2}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1}
+.add{position:absolute;inset:0;width:100%;background:none;border:0;font:italic 15px var(--fe);color:#6a675f;cursor:pointer}
+.swap{position:absolute;right:5px;bottom:5px;z-index:2;background:rgba(244,243,239,.92);border:1px solid var(--h);font:9px var(--mo);letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;cursor:pointer}
+.ix{position:absolute;left:6px;top:3px;z-index:2;font:14px var(--cd);color:#fff;mix-blend-mode:difference}
+.gl{list-style:none;padding:0}
+.gl li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--h)}
+.gl li:last-child{border-bottom:1px solid var(--h)}
+.gl .no{font:20px var(--cd)}
+.gl .nm{font-family:var(--sc);font-size:28px;line-height:1.1}
+.gl .dl{font-family:var(--cg);font-style:italic;font-size:15px;color:#4a4842}
+.pill,.btn{border:1px solid var(--ox);color:var(--ox);background:none;border-radius:99px;font:9.5px var(--mo);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;cursor:pointer;display:inline-block}
+.btn:hover,.pill:hover{background:var(--ox);color:var(--p)}
+.btn.ghost{border-color:var(--h);color:var(--ink)}
+.dn{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin:6px 0 10px}
+.side{background:none;border:0;cursor:pointer;text-align:center;font:italic 16px var(--cg);opacity:.75;padding:4px;min-width:58px}
+.side[disabled]{opacity:.25;cursor:default}
+.side b{display:block;font:9.5px var(--mo);letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.big{text-align:center}
+.big .lab{color:var(--ox)}
+.big .d{font:clamp(54px,9vw,78px)/1 var(--cd)}
+.big .m{font-size:21px;font-style:italic}
+.link{background:none;border:0;cursor:pointer;color:var(--ox);text-decoration:underline;margin-top:4px}
+.t3{margin:18px 0 12px;border-top:1px solid var(--h);padding-top:14px;font-size:24px;font-style:italic;font-weight:400}
+.t3 .script{font-size:46px;font-style:normal;margin-right:4px}
+.card{position:relative;min-height:96px;border:1px solid var(--h);padding:13px 16px;margin-bottom:10px;background:rgba(255,255,255,.35);user-select:none;-webkit-user-select:none}
+.card.go{cursor:pointer}
+.card .top .lab{white-space:nowrap}.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .g{font-family:var(--sc);font-size:25px;line-height:1.1}
+.card .t{font-size:18px;margin-top:2px;padding-right:74px}
+.card .e{font:italic 14px var(--cg);color:#6a675f}
+.stamp{position:absolute;right:14px;bottom:10px;transform:rotate(var(--r)) scale(1.15);border:2px solid var(--ox);color:var(--ox);font:15px var(--mo);letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;opacity:0;transition:.2s;pointer-events:none}
+.card.on .stamp{opacity:.9;transform:rotate(var(--r)) scale(1)}
+.card.on .t{color:#6a675f}
+.streak{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--ox);display:block}
+.dot.f{background:var(--ox)}
+.sn{font:30px var(--cd);color:var(--ox);line-height:1}
+.gn{font-size:46px;line-height:1.1;margin:4px 0}
+.row{border-top:1px solid var(--h);padding:12px 0 12px 12px;border-left:2px solid transparent;margin-left:-14px}
+.row.now{border-left-color:var(--ox)}
+.rh{display:flex;justify-content:space-between;align-items:baseline}
+.mn{font-size:21px}
+.row.now .mn,.row.now .tag{color:var(--ox)}
+.ac{margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:16.5px}
+.ac .sec{grid-column:1/3;font-size:14px;color:#6a675f}
+.lg{border-top:1px solid var(--h);padding:9px 0;font-size:16.5px}
+.lg .lab{display:block;opacity:.6;margin-bottom:1px}
+.sw{display:flex;gap:6px;margin:10px 0 6px}
+.sw button{font:11px var(--mo);width:28px;height:28px;border-radius:50%;border:1px solid var(--h);background:none;cursor:pointer}
+.sw button.on{border-color:var(--ox);color:var(--ox)}
+.eg{border-top:1px solid var(--h);padding:14px 0}
+.en{width:100%;border:0;border-bottom:1px solid var(--h);background:none;font:28px var(--sc);padding:2px 0;margin:6px 0 10px;outline:0}
+.eg select{background:none;border:1px solid var(--h);padding:5px 6px;margin-right:6px;font-size:16px}
+.ep{display:flex;gap:10px;align-items:flex-end;margin-top:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(40,42,70,.3);display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+.box{background:var(--p);border:1px solid var(--h);padding:22px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-height:92vh;overflow:auto}
+.box input[type=text]{width:100%;border:0;border-bottom:1px solid var(--h);background:none;padding:6px 0;font-size:17px;outline:0}
+.bk{display:flex;gap:6px;flex-wrap:wrap}
+.bk img{width:64px;height:84px;object-fit:cover;border:1px solid var(--h);cursor:pointer}
+#note,#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:30;background:var(--p);border:1px solid var(--ox);color:var(--ox);padding:6px 12px;font:italic 14px var(--cg);max-width:92vw;text-align:center}
+#toast{bottom:52px}
+[hidden]{display:none!important}
+@media(max-width:859px){
+body{padding:10px 8px}
+#binder{display:block;height:auto;min-height:0;padding-top:12px}
+.pg,#pL,#pR{border:1px solid var(--h);border-radius:6px;padding:40px 20px 30px;overflow:visible}
+#binder[data-view=cover] #pR{display:none}
+#binder:not([data-view=cover]) #pL{display:none}
+.ring{top:-8px;left:var(--l);margin-left:-8px;width:17px;height:46px;transform:none}
+.ring::after{inset:9px 4px}
+.hero{gap:8px}
+}
+</style>
+</head>
+<body>
+<svg class="noise" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .42  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<nav id="nav"></nav>
+<div id="binder" data-view="today">
+<div class="rings"><i class="ring" style="--t:14%;--l:20%"></i><i class="ring" style="--t:50%;--l:50%"></i><i class="ring" style="--t:86%;--l:80%"></i></div>
+<section class="pg" id="pL"></section>
+<section class="pg" id="pR"></section>
+</div>
+<div id="note" hidden>progress won't save in this preview. open the file in your browser to keep it.</div>
+<div id="toast" hidden></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var MN=['january','february','march','april','may','june','july','august','september','october','november','december'];
+var WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+var pad=function(n){return(n<10?'0':'')+n};
+var dk=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var pd=function(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
+var ad=function(k,n){var d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
+var mk=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+var mb=function(a,b){return(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5)-+a.slice(5))};
+var mAdd=function(k,n){var y=+k.slice(0,4),m=+k.slice(5)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+pad(m+1)};
+var fmY=function(k){return MN[+k.slice(5)-1]+' '+k.slice(0,4)};
+var fd=function(k){var d=pd(k);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
+var fs=function(k){var d=pd(k);return WD[d.getDay()].slice(0,3)+' '+d.getDate()};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* plan library: milestone | action;minutes;easy 5-minute version (x3) */
+var RAW=[
+["build the daily habit|easy run at a talking pace;20;jog for 5 minutes|lay out tomorrow's running kit;5;put your shoes by the door|stretch calves and hips after running;10;stretch your calves for 5 minutes",
+"run 5k comfortably|steady 5k run without stopping;30;run easy for 5 minutes|write today's run in your log;5;note the distance only|do four short strides after an easy run;10;do two short strides",
+"add a weekly long run|run a slow 8k;30;walk and jog for 5 minutes|plan this weekend's long run route;10;pick the route in 5 minutes|foam roll your legs;10;foam roll one calf for 5 minutes",
+"strength and mobility|do a leg strength circuit;15;do ten squats and ten lunges|hold three planks;10;hold one 30 second plank|stretch hips and hamstrings;10;stretch your hips for 5 minutes",
+"run 10k|steady 10k at easy effort;30;run easy for 5 minutes|check your shoes for wear;10;look at your shoe soles|set a bedtime before long runs;5;set a bedtime alarm",
+"start half marathon training|run 12k at a relaxed pace;30;jog for 5 minutes|write this week's training plan;10;pick your next three run days|do a core workout;10;do a 5 minute plank set",
+"race a half marathon|run an easy tempo block;30;run easy for 5 minutes|register for a half marathon;15;look up one race date|make a race day gear checklist;10;list three race day items",
+"practise fuelling and hydration|carry water and a gel on a run;30;carry water on a 5 minute jog|note what fuel felt good;5;note one fuel that worked|plan a runner's dinner;15;choose tomorrow's pre-run snack",
+"build up to 24k|run a slow long run of 16k or more;30;walk and jog for 5 minutes|stretch any sore spots;10;stretch for 5 minutes|review next week's runs;10;glance at next week's runs",
+"peak long run, 32k|complete the longest run of the cycle;30;jog for 5 minutes|take a recovery walk;20;walk for 5 minutes|foam roll or book a massage;15;foam roll for 5 minutes",
+"taper and prepare|run short and easy;20;jog for 5 minutes|pack kit, bib and snacks;15;pack one item|plan travel to the start line;10;check the start time",
+"run the marathon|easy shakeout run;20;jog for 5 minutes|picture the finish line, breathe slowly;5;picture the finish line|rest, hydrate and eat well;10;drink a glass of water"],
+["know the promotion criteria|read the senior associate criteria;15;skim the criteria for 5 minutes|write three recent wins;15;note one recent win|ask your manager one clarifying question;10;draft the question",
+"make your wins visible|share one useful update with the team;15;send a one line update|note one result in numbers;10;write down one number|thank someone who helped you;5;write a thank you note",
+"find a sponsor|list two senior people to learn from;10;write one name|book a coffee chat with one;15;draft the invite|prepare one good question to ask;10;write one question",
+"sharpen a key skill|study one skill senior associates use;25;read about it for 5 minutes|practise it on a real task;25;try it on a small task|write what you learned;10;write one sentence",
+"lead something small|volunteer to lead one small task;15;mention the idea to someone|write a simple plan with owners;20;list three steps|check in with the team on progress;10;send one check-in message",
+"prepare for your mid-year review|collect evidence of your impact;20;save one email or result|rate yourself against the criteria;20;rate one criterion|write three goals for the next half;15;write one goal",
+"hold the mid-year conversation|request time with your manager;10;send the meeting request|rehearse your three key points;15;say one point aloud|note the feedback and next steps;15;write one next step",
+"grow your network|message one colleague outside your team;10;send one hello message|go to one internal event or talk;30;register for one event|write down what you learned;10;note one takeaway",
+"work at senior scope|make one decision without asking first;20;list one small decision|help or mentor a newer colleague;20;answer one question for them|spot a problem and propose a fix;25;write the problem down",
+"document your impact|update your wins list;15;add one win|gather feedback from two colleagues;15;ask one colleague|draft your promotion summary;30;write the first sentence",
+"build the promotion case|refine your promotion summary;30;edit one paragraph|align with your manager on timing;15;send a short message|practise your pitch aloud;20;say it aloud once",
+"make the promotion happen|confirm the process and key dates;15;check one date|research your new pay range;25;look up one salary figure|thank the people who supported you;10;thank one person"],
+["choose two trips for the year|list five places you want to see;20;write down two places|note what you want from each trip;10;write one reason|check passport expiry and visa rules;10;check the passport date",
+"set a travel budget|estimate the cost of trip one;20;guess one total|set aside this month's travel money;10;check your savings balance|compare two flight options;20;look at one fare",
+"shortlist destinations|read about one new country or city;20;read one short article|save five inspiring photos;10;save one photo|ask a friend for travel tips;10;text one friend",
+"book the first trip|pick dates and check your leave days;15;check your calendar|book flights or transport;30;browse prices for 5 minutes|book a place to stay;30;save one listing",
+"plan the first itinerary|list the top five things to do;20;list two things|map the days roughly;25;sketch one day|save food spots to try;15;save one spot",
+"take the first trip|pack with a checklist;20;write the list|wander one street you have not seen;30;look at the map for a new street|write one line about today;5;note one memory",
+"savour the memories|sort and back up trip photos;20;pick one favourite photo|write a short trip journal entry;20;write two lines|share one story with a friend;10;send one photo",
+"plan the second trip|choose a new region to explore;20;write down one idea|check the budget for trip two;15;check your savings|request leave in advance;10;check your leave balance",
+"book the second trip|compare flights and dates;30;check one fare|book stays and key tickets;30;save one listing|tell someone your travel plans;5;send one message",
+"plan trip two in detail|outline each day's highlights;30;outline one day|research local transport and etiquette;20;read one tip|download maps and tickets offline;10;download one map",
+"take the second trip|pack light with a checklist;20;write the list|try a local dish you have never had;30;look up one local dish|take one photo you love;5;snap one photo",
+"close the travel year|make a trip photo album;30;choose three photos|write what travel taught you;15;write one line|pick your 2028 dream place;15;write down one place"],
+["notice your patterns|write when sadness or worry showed up;10;note one moment|name the trigger in one line;5;write one trigger|rate the feeling from one to ten;5;pick a number",
+"learn attachment basics|read about attachment styles;15;read for 5 minutes|note which parts feel like you;10;underline one idea|write one question to explore;5;write one question",
+"name needs and feelings|write three feelings you felt today;10;write one feeling|say what you needed in those moments;10;write one need|tell yourself one kind sentence;5;say one kind line",
+"practise the pause|breathe slowly before replying to a message;5;take three slow breaths|wait ten minutes before reacting;10;wait two minutes first|write the facts versus the story;15;write one fact",
+"make small honest asks|ask for one small thing you need;15;write the ask|share a feeling with someone safe;15;text one safe person|notice how it felt afterwards;5;note one word",
+"consider extra support|research one counsellor or support group;25;look up one option|write what you would want help with;15;write one topic|reach out to book or ask a friend;20;draft the message",
+"practise repair|recall a tense moment and what you would change;15;note one thing|send a kind, clear repair message;15;draft the message|note what went well;10;note one good thing",
+"set healthy boundaries|write one boundary you need;10;write it down|say no to one small request;10;rehearse one no|reward yourself for keeping it;5;take one deep breath",
+"build a self-soothing kit|list five things that calm you;15;list two|do one calming activity;15;listen to one calming song|note what helped most;5;note one thing",
+"deepen trusted connections|plan a catch-up with someone trusted;15;send the invite|listen fully in one conversation;20;listen for 5 minutes|thank someone for being there;10;send one thank you",
+"review your growth|reread an older journal entry;20;read one old entry|note three changes you have seen;15;write one change|name what still feels hard;15;name one hard thing",
+"celebrate and carry on|write a letter to your past self;25;write three lines|choose habits to keep in 2028;15;pick one habit|do something kind for yourself;20;enjoy five quiet minutes"],
+["set up your hobby space|clear a small corner for painting;20;clear one shelf|list your favourite hobbies;10;write down two|schedule a weekly hobby slot;5;pick one day",
+"paint one small piece|sketch an idea for a painting;20;draw one quick doodle|paint for thirty minutes;30;paint for 5 minutes|clean and tidy your brushes;10;rinse one brush",
+"read a book|read twenty pages;25;read for 5 minutes|pick your next book;10;note one title|note one idea you liked;5;write one line",
+"start a side quest list|write ten fun side quests;15;write three|choose one to try this month;10;pick one|do it for twenty minutes;20;do it for 5 minutes",
+"try a new craft|watch a short tutorial;15;watch one clip|try it for twenty minutes;20;try it for 5 minutes|show someone what you made;10;take one photo",
+"paint a series|plan three related paintings;15;plan one|paint the first one;30;paint for 5 minutes|photograph your progress;5;snap one photo",
+"read for pleasure|read thirty pages;30;read for 5 minutes|write a short review;15;write one line|lend or swap a book;10;text a friend",
+"do a weekend side quest|choose a local place to explore;15;look up one place|go and enjoy it;30;plan the route|take a photo of the moment;5;take one photo",
+"share your hobby|invite a friend to paint or read;15;send one invite|host a small session;30;list what you need|ask for feedback and ideas;10;ask one question",
+"take a class or workshop|search for a local class;15;save one listing|book one session;15;open the sign-up page|practise what you learned;25;practise for 5 minutes",
+"finish a bigger project|break the project into steps;15;write one step|work on it for thirty minutes;30;work on it for 5 minutes|note what you would do differently;10;note one thing",
+"celebrate your creations|choose your favourite pieces of the year;20;pick one|display or frame one painting;25;prop one up somewhere|plan next year's hobbies;15;write one idea"]];
+var LIB=RAW.map(function(g){return g.map(function(s){var p=s.split('|');return{m:p[0],a:p.slice(1).map(function(x){var q=x.split(';');return{t:q[0],n:+q[1],e:q[2]}})}})});
+var DEF=['running a marathon','become senior associate','travel new places','overcome attachment issues','do a lot of hobby'];
+var WT=[1.4,1.3,.7,1.1,.6];
+
+/* state + saving */
+var K='vision2027',ok=true,S,V={view:'today',day:dk(new Date()),goal:0};
+function ld(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');var r=localStorage.getItem(K);return r?JSON.parse(r):null}catch(e){ok=false;return null}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}$('#note').hidden=ok}
+function fresh(){var td=dk(new Date()),n=mk(new Date()),st=n<'2027-01'?'2027-01':n;
+S={goals:DEF.map(function(n,i){return{n:n,e:'2027-12',st:st,adv:0,lib:i,mode:'n',since:td,v:0,ph:'',bk:[],w:WT[i]}}),plans:{},log:[],closed:'',lp:['','','','',''],mins:45,start:td};
+lg('board created: 5 goals, all due december 2027');
+lg('defaults used: 45 minutes a day, no pinterest board, photo slots left empty');
+lg('plan starts january 2027; month 1 actions are ready to practise now')}
+function lg(x){S.log.unshift({t:Date.now(),x:x});if(S.log.length>1500)S.log.length=1500}
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2200)}
+
+/* plan helpers */
+function NM(g){return Math.max(1,mb(g.st,g.e)+1)}
+function cal(g){return Math.max(0,Math.min(NM(g)-1,mb(g.st,mk(new Date()))))}
+function cur(g){return Math.min(NM(g)-1,cal(g)+g.adv)}
+function getMs(g){var n=NM(g),o=[];for(var i=0;i<n;i++){var l=LIB[g.lib][Math.min(11,Math.floor(i*12/n))];o.push({mo:mAdd(g.st,i),m:l.m,a:l.a})}return o}
+function full(k){var p=S.plans[k];return!!p&&p.length===3&&p.every(function(i){return i.d})}
+function streakEnd(k){var n=0;while(full(k)){n++;k=ad(k,-1)}return n}
+function streak(){var t=dk(new Date());return streakEnd(full(t)?t:ad(t,-1))}
+function sd(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return function(){h=(h+0x6D2B79F5)|0;var t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fin(k){var p=S.plans[k]||[],c=p.filter(function(i){return i.d}).length,b=streakEnd(ad(k,-1));
+lg('day '+fd(k)+' finished: '+c+' of 3');
+if(c<3&&b>0)lg('streak reset to 0 (was '+b+' days)')}
+function adapt(td){S.goals.forEach(function(g,gi){
+if(g.mode==='n'){var sk=0;for(var i=1;i<=7;i++){var k=ad(td,-i);if(k>=g.since)(S.plans[k]||[]).forEach(function(x){if(x.g===gi&&!x.d)sk++})}
+if(sk>=3){g.mode='e';g.since=td;lg(g.n+': switched to easy versions — '+sk+' actions skipped in the last 7 days')}}
+else{var all=[];for(var k2=g.since;k2<td;k2=ad(k2,1))(S.plans[k2]||[]).forEach(function(x){if(x.g===gi)all.push(x)});
+var r=0;for(var j=all.length-1;j>=0&&all[j].d;j--)r++;
+if(r>=3){g.mode='n';g.since=td;lg(g.n+': back to full actions — easy versions done 3 times in a row')}}
+var cm=cur(g);if(cm<NM(g)-1){var s={};Object.keys(S.plans).forEach(function(k3){S.plans[k3].forEach(function(x){if(x.g===gi&&x.v===g.v&&x.m===cm&&x.d)s[x.a]=1})});
+if(Object.keys(s).length>=3){g.adv++;lg(g.n+': finished month '+(cm+1)+' actions early, moved to month '+(cm+2)+' milestone')}}})}
+function pick(td){var rnd=sd(td),used=0,out=[];
+var sc=S.goals.map(function(g,gi){var lp=S.lp[gi],days=lp?Math.min(30,Math.round((pd(td)-pd(lp))/864e5)):7;return{gi:gi,s:days*g.w+rnd()*.6}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+sc.forEach(function(o,i){var g=S.goals[o.gi],m=cur(g),ms=getMs(g)[m],left=S.mins-used-5*(2-i),easy=g.mode==='e';
+var cs=ms.a.map(function(x,ai){var p=0,d=0;Object.keys(S.plans).forEach(function(k){S.plans[k].forEach(function(y){if(y.g===o.gi&&y.v===g.v&&y.m===m&&y.a===ai){p++;if(y.d)d++}})});return{ai:ai,d:d,p:p,r:rnd()}})
+.sort(function(a,b){return a.d-b.d||a.p-b.p||a.r-b.r});
+var c=null;for(var j=0;j<cs.length;j++){if((easy?5:ms.a[cs[j].ai].n)<=left){c=cs[j];break}}
+var e=easy;if(!c){c=cs[0];e=true}
+var x=ms.a[c.ai],n=e?5:x.n;used+=n;S.lp[o.gi]=td;
+out.push({g:o.gi,m:m,v:g.v,a:c.ai,e:e,t:e?x.e:x.t,n:n,gn:g.n,d:false})});
+return out.sort(function(a,b){return a.g-b.g})}
+function roll(){var td=dk(new Date());
+if(S.closed!==ad(td,-1)){var c=S.closed?ad(S.closed,1):td,lim=ad(td,-60);if(c<lim)c=lim;while(c<td){fin(c);c=ad(c,1)}S.closed=ad(td,-1)}
+if(!S.plans[td]){adapt(td);S.plans[td]=pick(td)}
+save()}
+
+/* views */
+function phHTML(i){var g=S.goals[i];return'<div class="ph"><span class="ix">'+(i+1)+'</span><button class="add" data-sw="'+i+'">+ add photo</button>'+(g.ph?'<img src="'+esc(g.ph)+'" alt="" onerror="this.style.display=\'none\'"><button class="swap" data-sw="'+i+'">swap photo</button>':'')+'</div>'}
+function cover(){return'<div class="hero"><span class="script">your</span><span class="yr">2027</span><span class="script">vision</span></div><div class="grid">'+S.goals.map(function(g,i){return phHTML(i)}).join('')+'</div><ul class="gl">'+S.goals.map(function(g,i){return'<li><span class="no">'+(i+1)+'</span><div><div class="nm">'+esc(g.n)+'</div><div class="dl">by '+fmY(g.e)+'</div></div><button class="pill" data-go="'+i+'">view plan</button></li>'}).join('')+'</ul>'}
+function today(){var td=dk(new Date()),k=V.day,d=pd(k),p=S.plans[k],isT=k===td;
+var h='<div class="dn"><button class="side" data-d="'+ad(k,-1)+'"'+(k<=S.start?' disabled':'')+'><b>yesterday</b>'+fs(ad(k,-1))+'</button><div class="big"><div class="lab">'+WD[d.getDay()]+'</div><div class="d">'+d.getDate()+'</div><div class="m">'+MN[d.getMonth()]+' '+d.getFullYear()+'</div></div><button class="side" data-d="'+ad(k,1)+'"'+(k>=ad(td,1)?' disabled':'')+'><b>tomorrow</b>'+fs(ad(k,1))+'</button></div>';
+if(!isT)h+='<div style="text-align:center"><button class="lab link" data-d="'+td+'">back to today</button></div>';
+h+='<h2 class="t3"><span class="script">today\'s</span> 3 things</h2>';
+if(p){p.forEach(function(i,x){h+='<div class="card'+(i.d?' on':'')+(isT?' go':'')+'"'+(isT?' data-t="'+x+'"':'')+' style="--r:'+(-5-x*2.5)+'deg"><div class="top"><span class="g">'+esc(i.gn)+'</span><span class="lab">'+i.n+' min</span></div><div class="t">'+esc(i.t)+'</div>'+(i.e?'<div class="e">easy version</div>':'')+'<span class="stamp">done</span></div>'});
+var c=p.filter(function(i){return i.d}).length;
+h+='<p class="sec">'+(c===3?'all three done. rest well.':(isT?'tap a card when it is done.':c+' of 3 done'))+'</p>'}
+else h+='<p class="sec">'+(k>td?"tomorrow's three are chosen when the day begins.":'nothing was planned for this day.')+'</p>';
+var dots='';for(var i=13;i>=0;i--)dots+='<i class="dot'+(full(ad(td,-i))?' f':'')+'"></i>';
+return h+'<div class="streak"><div class="dots">'+dots+'</div><div><span class="sn">'+streak()+'</span> <span class="lab">day streak</span></div></div>'}
+function goalPg(){var g=S.goals[V.goal],ms=getMs(g),c=cur(g);
+return'<div class="sw">'+S.goals.map(function(x,i){return'<button data-go="'+i+'"'+(i===V.goal?' class="on"':'')+'>'+(i+1)+'</button>'}).join('')+'</div><h2 class="script gn">'+esc(g.n)+'</h2><div class="lab" style="color:var(--ox);margin-bottom:6px">month '+(c+1)+' of '+ms.length+'</div>'+(g.mode==='e'?'<p class="sec">easy versions are on until three in a row are done.</p>':'')+'<div style="margin-top:14px">'+ms.map(function(x,i){return'<div class="row'+(i===c?' now':'')+'"><div class="rh"><span class="mn">'+MN[+x.mo.slice(5)-1]+' '+x.mo.slice(0,4)+'</span>'+(i===c?'<span class="lab tag">now</span>':'')+'</div><div class="sec">'+esc(x.m)+'</div>'+x.a.map(function(a){return'<div class="ac"><span>'+esc(a.t)+'</span><span class="lab">'+a.n+' min</span><div class="sec">easy: '+esc(a.e)+' · 5 min</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+function logPg(){return'<h2 class="hd">log</h2><p class="sec" style="margin-bottom:12px">newest first</p>'+S.log.map(function(l){var d=new Date(l.t);return'<div class="lg"><span class="lab">'+d.getDate()+' '+MN[d.getMonth()].slice(0,3)+' '+d.getFullYear()+' · '+pad(d.getHours())+':'+pad(d.getMinutes())+'</span>'+esc(l.x)+'</div>'}).join('')}
+function editPg(){return'<h2 class="hd">edit goals</h2><p class="sec">change a name, deadline or photo. saving keeps your past and rebuilds the plan from today.</p>'+S.goals.map(function(g,i){var mo=+g.e.slice(5)-1,yr=+g.e.slice(0,4),ys='';for(var y=2026;y<=2031;y++)ys+='<option'+(y===yr?' selected':'')+'>'+y+'</option>';
+return'<div class="eg"><div class="lab">goal '+(i+1)+'</div><input class="en" id="en'+i+'" value="'+esc(g.n)+'" maxlength="40"><div class="lab" style="margin-bottom:6px">deadline</div><select id="em'+i+'">'+MN.map(function(m,j){return'<option value="'+j+'"'+(j===mo?' selected':'')+'>'+m+'</option>'}).join('')+'</select><select id="ey'+i+'">'+ys+'</select><div class="ep"><div style="width:84px">'+phHTML(i)+'</div><button class="btn" data-sw="'+i+'">swap photo</button><button class="btn" data-save="'+i+'">save</button></div></div>'}).join('')}
+function render(){var rv=V.view==='cover'?'today':V.view;
+$('#binder').setAttribute('data-view',V.view);
+$('#pL').innerHTML=cover();
+$('#pR').innerHTML=rv==='today'?today():rv==='goal'?goalPg():rv==='log'?logPg():editPg();
+$('#nav').innerHTML=[['cover','cover'],['today','today'],['log','log'],['edit','edit goals']].map(function(x){return'<button data-v="'+x[0]+'"'+(V.view===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('');
+$('#note').hidden=ok}
+
+/* actions */
+function tog(i){var td=dk(new Date());if(V.day!==td)return;var p=S.plans[td][i];p.d=!p.d;lg((p.d?'checked: ':'unchecked: ')+p.gn+' — '+p.t);save();render()}
+function saveGoal(i){var g=S.goals[i],td=dk(new Date()),n=($('#en'+i).value.trim().toLowerCase())||g.n,e=$('#ey'+i).value+'-'+pad(+$('#em'+i).value+1),ch=[];
+if(n!==g.n)ch.push('name "'+g.n+'" to "'+n+'"');
+if(e!==g.e)ch.push('deadline '+fmY(g.e)+' to '+fmY(e));
+if(!ch.length){toast('nothing changed');return}
+var nm=n!==g.n,now=mk(new Date());g.n=n;g.e=e;g.st=now<'2027-01'?'2027-01':now;
+if(g.e<g.st){g.e=g.st;ch.push('deadline moved up to '+fmY(g.st)+', the earliest month')}
+g.adv=0;g.v++;g.mode='n';g.since=td;
+lg('goal '+(i+1)+' updated: '+ch.join('; ')+'. plan rebuilt from today, past kept. today\'s three stay as picked.'+(nm?' ask me in chat to rewrite this goal\'s milestones.':''));
+save();render();toast('saved')}
+function setPh(i,u){S.goals[i].ph=u;save();closeM();render()}
+function closeM(){var m=$('.modal');if(m)m.remove()}
+function resize(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=function(){toast("couldn't read that image")};im.src=r.result};r.readAsDataURL(f)}
+function swapModal(i){var g=S.goals[i],m=document.createElement('div');m.className='modal';
+m.innerHTML='<div class="box"><div class="script" style="font-size:32px">'+esc(g.n)+'</div><div class="lab">swap photo</div><label class="btn">upload<input type="file" accept="image/*" hidden id="mf"></label><input type="text" id="ml" placeholder="paste an image link"><button class="btn" id="mg">use link</button>'+(g.bk.length?'<div class="lab">pinterest picks</div><div class="bk">'+g.bk.map(function(u,j){return'<img src="'+esc(u)+'" data-b="'+j+'" alt="">'}).join('')+'</div>':'')+(g.ph?'<button class="btn" id="mr">remove photo</button>':'')+'<button class="btn ghost" id="mc">close</button></div>';
+document.body.appendChild(m);
+m.addEventListener('click',function(e){if(e.target===m)closeM()});
+m.querySelector('#mc').onclick=closeM;
+m.querySelector('#mf').onchange=function(e){var f=e.target.files[0];if(f)resize(f,function(u){setPh(i,u)})};
+m.querySelector('#mg').onclick=function(){var u=m.querySelector('#ml').value.trim();if(/^(https?:|data:image)/i.test(u))setPh(i,u);else toast('paste a full image link starting with http')};
+var r=m.querySelector('#mr');if(r)r.onclick=function(){setPh(i,'')};
+m.querySelectorAll('[data-b]').forEach(function(im){im.onclick=function(){setPh(i,g.bk[+im.getAttribute('data-b')])}})}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-go],[data-d],[data-t],[data-sw],[data-save]');if(!t||t.closest('.modal'))return;var D=t.dataset;
+if(D.v){V.view=D.v;if(D.v==='today')V.day=dk(new Date());render();$('#pR').scrollTop=0;$('#pL').scrollTop=0;window.scrollTo(0,0)}
+else if(D.go!=null){V.view='goal';V.goal=+D.go;render();$('#pR').scrollTop=0;window.scrollTo(0,0)}
+else if(D.d){V.day=D.d;render()}
+else if(D.t!=null)tog(+D.t);
+else if(D.sw!=null)swapModal(+D.sw);
+else if(D.save!=null)saveGoal(+D.save)});
+
+/* start */
+S=ld();if(!S||!S.goals)fresh();
+roll();render();
+var TD=dk(new Date());
+function tick(){var n=dk(new Date());if(n!==TD){TD=n;V.day=n;roll();render()}}
+setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+window.__vb={S:function(){return S},pick:pick,roll:roll,render:render,V:V,set:function(s){S=s}};
+})();
+</script>
+</body>
+</html>
